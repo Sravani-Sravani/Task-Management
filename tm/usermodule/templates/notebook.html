@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Personal Notebook</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% load static %}
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+   <link rel="stylesheet" href="{% static 'css/userstyle.css'  %}">
+    <style>
+        /* Notebook Styling */
+        .note-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            background-color: #f9f9f9;
+            position: relative;
+        }
+        .note-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        .note-content {
+            font-size: 14px;
+            color: #333;
+        }
+        .delete-note {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #ff6b6b;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .delete-note:hover {
+            background-color: #e63946;
+        }
+        .add-note-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-decoration: none;
+        }
+       
+          .add-note-btn:hover {
+        background-color: #28a745; /* Green hover color */
+        color: white; /* Ensure the text stays white */
+    }
+        /*.no-notes-message {
+            text-align: center;
+            font-size: 18px;
+            color: #6c757d;
+            margin-top: 20px;
+        }*/
+         .no-notes-message {
+        border: 1px solid #ddd;
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        font-size: 18px;
+        color: #6c757d;
+        text-align: center;
+        margin-top: 20px;
+    }
+    </style>
+</head>
+<body>
+    <div class="wrapper d-flex align-items-stretch">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="active">
+            <h1><a href="{% url 'userhome' %}" class="logo">KT</a></h1>
+            <ul class="list-unstyled components mb-5">
+                <li>
+                    <a href="{% url 'userhome' %}"><span class="fa fa-home"></span> Dashboard</a>
+                </li>
+                <li>
+                    <a href="{% url 'addtask' %}"><span class="fa fa-plus"></span> Add Task</a>
+                </li>
+                <li>
+                    <a href="{% url 'updatetask' %}"><span class="fa fa-edit"></span> Update Task</a>
+                </li>
+                <li>
+                    <a href="{% url 'viewtasks' %}"><span class="fa fa-tasks"></span> View Tasks</a>
+                </li>
+                <li>
+                    <a href="{% url 'notifications' %}"><span class="fa fa-bell"></span> Notifications</a>
+                </li>
+                <li class="active">
+                    <a href="{% url 'notebook' %}"><span class="fa fa-book"></span> Personal Notebook</a>
+                </li>
+                 <li>
+                    <a href="{% url 'indexhome' %}"><span class="fa fa-sign-out"></span> Logout</a>
+                </li>
+            </ul>
+            
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content" class="p-4 p-md-5">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container-fluid">
+                    <button type="button" id="sidebarCollapse" class="btn btn-primary">
+                        <i class="fa fa-bars"></i>
+                        <span class="sr-only">Toggle Menu</span>
+                    </button>
+                </div>
+            </nav>
+            <h2>Personal Notebook</h2>
+            <a href="{% url 'addnote' %}" class="add-note-btn">Add Note</a>
+          <br>
+          <br>
+      <div id="notes-container">
+    {% if notes %}
+        {% for note in notes %}
+            <div class="note-card">
+                <button class="delete-note" onclick="deleteNote('{{ note.id }}')">Delete</button>
+                <div class="note-title">{{ note.title }}</div>
+                <div class="note-content">{{ note.content }}</div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-notes-message">
+            No personal notes available. Click <a href="{% url 'addnote' %}">Add Note</a> to create your first note.
+        </div>
+    {% endif %}
+</div>
+
+
+        </div>
+    </div>
+
+<script>
+    function deleteNote(noteId) {
+        fetch(`/deletenote/${noteId}/`, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}', // Pass the CSRF token if needed
+            },
+        })
+        .then(response => {
+            if (response.ok) {
+                alert('Note deleted successfully!');
+                location.reload(); // Reload the page to refresh the list of notes
+            } else {
+                return response.json().then(data => {
+                    alert(data.message || 'Failed to delete the note.');
+                });
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    }
+</script>
+
+</body>
+</html>

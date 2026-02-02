@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Task Management</title>
+  <style>
+    /* Background and page styling */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ba5d7a, #dac551);
+      font-family: Arial, sans-serif;
+      color: #fff;
+      position: relative; /* Allows positioning the Back to Home button */
+    }
+
+    .container {
+      max-width: 900px;
+      width: 90%;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Back to Home button */
+    .back-home {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 18px;
+      color: white;
+      cursor: pointer;
+      text-decoration: underline;
+      font-weight: bold;
+    }
+
+    .back-home:hover {
+      color: black;
+      text-decoration: none;
+    }
+
+    /* Page title */
+    .page-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .page-title .heading-page {
+      font-size: 36px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #ffd700;
+    }
+
+    .page-title p {
+      font-size: 18px;
+      color: #fff;
+      margin-top: 10px;
+    }
+
+    /* Content styling */
+    .content h3 {
+      font-size: 24px;
+      color: #ff6a00;
+      margin-bottom: 10px;
+    }
+
+    .content p, .content ul {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .content ul {
+      padding-left: 20px;
+    }
+
+    .content ul li {
+      margin-bottom: 10px;
+      list-style: disc;
+    }
+  </style>
+</head>
+<body>
+  <!-- Back to Home -->
+  <span class="back-home" onclick="closeWindowAnimation()">← Back to Home</span>
+
+  <div class="container">
+    <!-- Page Title -->
+    <div class="page-title">
+      <span class="heading-page">About Task Management</span>
+      <p>Learn how task management can boost your productivity and keep you organized.</p>
+    </div>
+
+    <!-- Description Section -->
+    <div class="content">
+      <h3>What is Task Management?</h3>
+      <p>
+        Task management is the process of organizing, tracking, and completing tasks efficiently. It helps individuals and teams achieve goals by breaking down work into manageable steps and setting clear priorities.
+      </p>
+
+      <h3>Benefits of Task Management</h3>
+      <ul>
+        <li>Enhanced productivity by focusing on priorities</li>
+        <li>Clear tracking of progress and deadlines</li>
+        <li>Reduced stress through effective planning</li>
+        <li>Better collaboration for teams</li>
+      </ul>
+
+      <h3>Why Choose KeepTrack?</h3>
+      <p>
+        KeepTrack offers a seamless solution for managing your tasks. With an intuitive interface and features like progress tracking and reminders, it simplifies staying on top of your commitments.
+      </p>
+    </div>
+  </div>
+
+  <!-- Closing Window Animation Script -->
+  <script>
+    function closeWindowAnimation() {
+      document.body.style.transition = "opacity 0.5s ease-out";
+      document.body.style.opacity = "0";
+      setTimeout(() => {
+        window.location.href = "{% url 'indexhome' %}";
+      }, 500);
+    }
+  </script>
+</body>
+</html>

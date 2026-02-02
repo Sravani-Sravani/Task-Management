@@ -1,0 +1,76 @@
+body {
+  font-family: "Roboto", sans-serif;
+  color: #999;
+  line-height: 2;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ba5d7a, #dac551);
+  overflow: hidden; /* Removes scroll */
+}
+
+.content {
+  padding: 2rem;
+}
+
+h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.box {
+  padding: 40px 30px;
+  background: #fff;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.box .heading {
+  font-size: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #555;
+  text-transform: uppercase;
+}
+
+.form-control {
+  border: 1px solid #d9d9d9;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+.form-control:focus {
+  border-color: #333;
+  box-shadow: none;
+}
+
+.btn {
+  background-color: #4a90e2;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #357abd;
+}
+
+.back-home {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.back-home:hover {
+  color: #000;
+}

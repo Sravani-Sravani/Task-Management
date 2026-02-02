@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <style>
+    /* Full viewport height and flex layout to remove scroll */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ba5d7a, #dac551);
+      font-family: Arial, sans-serif;
+    }
+
+    .form-v7-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0; /* No gap to bring logo and form closer */
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .form-left {
+      text-align: center;
+      flex: 1;
+    }
+
+    .form-left img {
+      max-width: 260px;
+      height: auto;
+      margin-right: -222px; /* Negative margin to touch the form */
+    }
+
+    .form-left .text-1 {
+      font-size: 28px;
+      font-weight: bold;
+      margin-top: 10px;
+      text-transform: uppercase;
+      background: linear-gradient(357deg, #333, #333); /* Black gradient text */
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+      position: relative;
+      text-shadow: 0px 0px 6px rgba(0, 0, 0, 0.2);
+          margin-left: 191px;
+    }
+
+    .form-left .text-1::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, #FF6A00, #FFD700);
+      border-radius: 2px;
+    }
+
+    .form-detail {
+      padding: 40px;
+      width: 100%;
+      max-width: 350px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      background: #fff;
+      border-radius: 10px;
+      flex: 1;
+    }
+
+    .form-row {
+      margin-bottom: 15px;
+    }
+
+    .form-row label {
+      display: block;
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .form-row input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .form-row-last {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .form-row-last .register {
+      background-color: #4a90e2;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .form-row-last .register:hover {
+      background-color: #357abd;
+    }
+
+    .form-row-last p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .form-row-last p a {
+      color: #4a90e2;
+      text-decoration: none;
+    }
+
+    .form-row-last p a:hover {
+      text-decoration: underline;
+    }
+
+    /* Back to Home Button */
+    .back-home {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 14px;
+      color: #fff;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .back-home:hover {
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <!-- Back to Home -->
+  <span class="back-home" onclick="closeWindowAnimation()" style="font-size:20px;font-weight: bold;">← Back to Home</span>
+
+  <div class="form-v7-content">
+    <!-- Logo Section -->
+    <div class="form-left">
+      {% load static %}
+      <img src="{% static 'images/Keep Track.png'  %}" alt="Keep Track Logo">
+      <p class="text-1">Sign Up</p>
+    </div>
+    
+    <!-- Registration Form -->
+    <form class="form-detail" action="{% url 'registerdbview' %}" method="post">
+      {% csrf_token %}
+      <div class="form-row">
+        <label for="username">USERNAME</label>
+        <input type="text" name="username" id="username" class="input-text">
+      </div>
+      <div class="form-row">
+        <label for="email">E-MAIL</label>
+        <input type="email" name="your_email" id="your_email" class="input-text" required>
+      </div>
+      <div class="form-row">
+        <label for="password">PASSWORD</label>
+        <input type="password" name="password" id="password" class="input-text" required>
+      </div>
+      <div class="form-row">
+        <label for="comfirm_password">CONFIRM PASSWORD</label>
+        <input type="password" name="confirm_password" id="confirm_password" class="input-text" required>
+      </div>
+      <div class="form-row-last">
+        <input type="submit" name="register" class="register" value="Register">
+        <p>Or <a href="{% url 'login' %}">Sign in</a></p>
+      </div>
+    </form>
+  </div>
+
+  <!-- Closing Window Animation -->
+  <script>
+    function closeWindowAnimation() {
+      document.body.style.transition = "opacity 0.5s ease-out";
+      document.body.style.opacity = "0";
+      setTimeout(() => {
+        window.location.href = "{% url 'indexhome' %}";
+      }, 500);
+    }
+  </script>
+</body>
+</html>

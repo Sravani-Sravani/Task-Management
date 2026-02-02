@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homepage</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css'  %}">
+  <link rel="stylesheet" href="{% static 'css/bootstrap-icons.css'  %}">
+  <link rel="stylesheet" href="{% static 'css/homepage.css'  %}">
+</head>
+<style>
+  /* General Styling */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  overflow: hidden; /* Remove scrollbars */
+  display: flex;
+  flex-direction: column;
+}
+
+#header {
+  background: rgba(0, 0, 0, 0);
+  padding: 10px 20px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+#logo h1 {
+  font-size: 24px;
+  color: #fff;
+}
+
+#logo span {
+  color: #FF5733; /* Accent color for logo */
+}
+
+.navbar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+}
+
+.navbar ul li {
+  margin: 0 15px;
+}
+
+.nav-link {
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 16px;
+  transition: color 0.3s ease-in-out;
+}
+
+.nav-link:hover {
+  color: #FFD700; /* Hover color */
+}
+
+.buy-tickets {
+  color: #fff;
+  background-color: #FF5733;
+  padding: 8px 16px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.buy-tickets:hover {
+  background-color: #D4371C;
+}
+
+/* Hero Section */
+#hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 5;
+  position: relative;
+}
+
+#hero h2 {
+  font-size: 3rem;
+  color: #FFD700;
+  margin-bottom: 20px;
+}
+
+#hero h2 span {
+  color: #FF5733;
+}
+
+#hero p {
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+/* Background Image */
+#bg-image {
+  z-index: 1;
+  filter: blur(2px); /* Increased blur for better focus on text */
+  opacity: 0.2px;
+}
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Dark overlay for better text visibility */
+  z-index: 2;
+}
+
+/* Footer Section */
+footer {
+  text-align: center;
+  color: #fff;
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  font-size: 14px;
+}
+
+</style>
+<body>
+  <!-- Header Section -->
+  <header id="header" class="d-flex align-items-center">
+    <div class="container-fluid container-xxl d-flex align-items-center">
+      <div id="logo" class="me-auto">
+        <h1><a href="{% url 'adminhome' %}">Keep <span>Track</span></a></h1>
+      </div>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      <nav id="navbar" class="navbar order-last order-lg-0">
+        <ul>
+          <li><a class="nav-link scrollto active" href="{% url 'adminhome' %}">Home</a></li>
+          <li><a class="nav-link scrollto" href="{% url 'viewusers' %}">View Users</a></li>
+        </ul>
+      </nav>
+      <a class="buy-tickets scrollto" href="{% url 'indexhome' %}">Logout</a>
+    </div>
+  </header>
+
+  <!-- Background Image and Overlay -->
+  <div class="overlay"></div>
+  <img src="{% static 'images/23.jpg'  %}" alt="Background Image" id="bg-image" />
+
+  <!-- Main Content -->
+  
+
+
+</body>
+</html>

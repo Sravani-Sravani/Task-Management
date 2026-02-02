@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>View Tasks</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% load static %}
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+   <link rel="stylesheet" href="{% static 'css/userstyle.css'  %}">
+    <style>
+        /* Styling for task cards */
+        .task-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        /* Past Task Style */
+        .task-card.past {
+            background-color: #e9f7e9; /* Light green for completed tasks */
+            border-color: #a3d6a3;
+        }
+
+        /* Present Task Style */
+        .task-card.present {
+            background-color: #f9f9f9; /* Light gray for ongoing tasks */
+        }
+
+        /* Upcoming Task Style */
+        .task-card.upcoming {
+            background-color: #f0f7ff; /* Light blue for upcoming tasks */
+            border-color: #a3c3f5;
+        }
+
+        .task-title {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .task-deadline {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .task-status {
+            font-size: 14px;
+            margin-top: 5px;
+            color: #6c757d;
+        }
+
+        /* Delete Button */
+        .delete-task {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #ff6b6b;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .delete-task:hover {
+            background-color: #e63946;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper d-flex align-items-stretch">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="active">
+            <h1><a href="{% url 'userhome' %}" class="logo">KT</a></h1>
+            <ul class="list-unstyled components mb-5">
+                <li>
+                    <a href="{% url 'userhome' %}"><span class="fa fa-home"></span> Dashboard</a>
+                </li>
+                <li>
+                    <a href="{% url 'addtask' %}"><span class="fa fa-plus"></span> Add Task</a>
+                </li>
+                <li>
+                    <a href="{% url 'updatetask' %}"><span class="fa fa-edit"></span> Update Task</a>
+                </li>
+                <li class="active">
+                    <a href="{% url 'viewtasks' %}"><span class="fa fa-tasks"></span> View Tasks</a>
+                </li>
+                <li>
+                    <a href="{% url 'notifications' %}"><span class="fa fa-bell"></span> Notifications</a>
+                </li>
+                <li class="active">
+                    <a href="{% url 'notebook' %}"><span class="fa fa-book"></span> Personal Notebook</a>
+                </li>
+                 <li>
+                    <a href="{% url 'indexhome' %}"><span class="fa fa-sign-out"></span> Logout</a>
+                </li>
+            </ul>
+           
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content" class="p-4 p-md-5">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container-fluid">
+                    <button type="button" id="sidebarCollapse" class="btn btn-primary">
+                        <i class="fa fa-bars"></i>
+                        <span class="sr-only">Toggle Menu</span>
+                    </button>
+                </div>
+            </nav>
+            <h2>View Tasks</h2>
+
+            <!-- Tabs for Tasks -->
+            <ul class="nav nav-tabs" id="taskTabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="past-tab" data-toggle="tab" href="#past" role="tab" aria-controls="past" aria-selected="true">Past Tasks</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="present-tab" data-toggle="tab" href="#present" role="tab" aria-controls="present" aria-selected="false">Present Tasks</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="upcoming-tab" data-toggle="tab" href="#upcoming" role="tab" aria-controls="upcoming" aria-selected="false">Upcoming Tasks</a>
+                </li>
+            </ul>
+           <div class="tab-content" id="taskTabsContent">
+    <!-- Past Tasks -->
+    <div class="tab-pane fade show active" id="past" role="tabpanel" aria-labelledby="past-tab">
+        <h3>Past Tasks</h3>
+        {% for task in past_tasks %}
+        <div class="task-card past">
+            <form method="POST" action="{% url 'delete_task' task.title %}">
+                {% csrf_token %}
+                <button type="submit" class="delete-task">Delete</button>
+            </form>
+            <div class="task-title">{{ task.title }}</div>
+            <div>Status: <span class="task-status">Completed on {{ task.deadline }}</span></div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Present Tasks -->
+    <div class="tab-pane fade" id="present" role="tabpanel" aria-labelledby="present-tab">
+        <h3>Present Tasks</h3>
+        {% for task in present_tasks %}
+        <div class="task-card present">
+            <form method="POST" action="{% url 'delete_task' task.title %}">
+                {% csrf_token %}
+                <button type="submit" class="delete-task">Delete</button>
+            </form>
+            <div class="task-title">{{ task.title }}</div>
+            <div>Deadline: <span class="task-deadline">Today</span></div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Upcoming Tasks -->
+    <div class="tab-pane fade" id="upcoming" role="tabpanel" aria-labelledby="upcoming-tab">
+        <h3>Upcoming Tasks</h3>
+        {% for task in upcoming_tasks %}
+        <div class="task-card upcoming">
+            <form method="POST" action="{% url 'delete_task' task.title %}">
+                {% csrf_token %}
+                <button type="submit" class="delete-task">Delete</button>
+            </form>
+            <div class="task-title">{{ task.title }}</div>
+            <div>Deadline: <span class="task-deadline">{{ task.deadline }}</span></div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+        </div>
+    </div>
+
+   <script src="{% static 'js/jquery.min.js'  %}"></script>
+    <script src="{% static 'js/popper.js'  %}"></script>
+    <script src="{% static 'js/bootstrap.min.js'  %}"></script>
+    <script src="{% static 'js/main.js'  %}"></script>
+    <script>
+        function deleteTask(button) {
+            const taskCard = button.closest('.task-card');
+            taskCard.remove();
+        }
+    </script>
+</body>
+</html>

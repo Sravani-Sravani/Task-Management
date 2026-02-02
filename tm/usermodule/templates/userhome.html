@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Dashboard</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    {% load static %}
+ <link rel="stylesheet" href="{% static 'css/userstyle.css'  %}">
+    <style>
+        /* Dashboard Styles */
+        .dashboard-section {
+            margin-bottom: 30px;
+        }
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            background-color: #f9f9f9;
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .quick-actions .action-btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        .quick-actions .action-btn:hover {
+            background-color: #0056b3;
+        }
+        .notifications-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .notifications-list li {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .notifications-list li:last-child {
+            border-bottom: none;
+        }
+        .notifications-list li span {
+            color: #007bff;
+            font-weight: bold;
+        }
+
+    #taskSummaryChart {
+        max-width: 100%;
+        height: auto;
+    }
+
+    </style>
+</head>
+<body>
+    <div class="wrapper d-flex align-items-stretch">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="active">
+            <h1><a href="{% url 'userhome' %}" class="logo">KT</a></h1>
+            <ul class="list-unstyled components mb-5">
+                <li class="active">
+                    <a href="{% url 'userhome' %}"><span class="fa fa-home"></span> Dashboard</a>
+                </li>
+                <li>
+                    <a href="{% url 'addtask' %}"><span class="fa fa-plus"></span> Add Task</a>
+                </li>
+                <li>
+                    <a href="{% url 'updatetask' %}"><span class="fa fa-edit"></span> Update Task</a>
+                </li>
+                <li>
+                    <a href="{% url 'viewtasks' %}"><span class="fa fa-tasks"></span> View Tasks</a>
+                </li>
+                <li>
+                    <a href="{% url 'notifications' %}"><span class="fa fa-bell"></span> Notifications</a>
+                </li>
+                <li>
+                    <a href="{% url 'notebook' %}"><span class="fa fa-book"></span> Personal Notebook</a>
+                </li>
+                 <li>
+                    <a href="{% url 'indexhome' %}"><span class="fa fa-sign-out"></span> Logout</a>
+                </li>
+            </ul>
+           
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content" class="p-4 p-md-5">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container-fluid">
+                    <button type="button" id="sidebarCollapse" class="btn btn-primary">
+                        <i class="fa fa-bars"></i>
+                        <span class="sr-only">Toggle Menu</span>
+                    </button>
+                </div>
+            </nav>
+
+            <h2>Dashboard</h2>
+
+            <!-- Tasks Summary Section -->
+        <div class="dashboard-section">
+    <div class="card">
+        <h3>Tasks Summary</h3>
+        <p><strong>Past Tasks:</strong> {{ past_tasks_count }}</p>
+        <p><strong>Present Tasks:</strong> {{ present_tasks_count }}</p>
+        <p><strong>Upcoming Tasks:</strong> {{ upcoming_tasks_count }}</p>
+        <div style="width: 300px; height: 300px; margin: 0 auto;">
+            <canvas id="taskSummaryChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+
+            <!-- Quick Actions Section -->
+            <div class="dashboard-section">
+                <div class="card">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-actions">
+                <a href="{% url 'addtask' %}" class="action-btn"><span class="fa fa-plus"></span> Add Task</a>
+                <a href="{% url 'viewtasks' %}" class="action-btn"><span class="fa fa-tasks"></span> View Tasks</a>
+            <a href="{% url 'notebook' %}" class="action-btn"><span class="fa fa-book"></span> Personal Notebook</a>
+                        <a href="{% url 'notifications' %}" class="action-btn"><span class="fa fa-bell"></span> Notifications</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Preview Section -->
+       <div class="dashboard-section">
+    <div class="card">
+        <h3>Notifications Preview</h3>
+        <ul class="notifications-list">
+            {% for notification in notifications_preview %}
+            <li>
+                <span>{{ notification.title }}</span>: {{ notification.description }}
+                <small>({{ notification.time }})</small>
+            </li>
+            {% empty %}
+            <li>No notifications available.</li>
+            {% endfor %}
+            <li><a href="{% url 'notifications' %}" style="color: #007bff;">View all notifications</a></li>
+        </ul>
+    </div>
+</div>
+
+        </div>
+    </div>
+
+    <script src="{% static 'js/jquery.min.js'  %}"></script>
+    <script src="{% static 'js/popper.js'  %}"></script>
+    <script src="{% static 'js/bootstrap.min.js'  %}"></script>
+    <script src="{% static 'js/main.js'  %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Get data from Django context
+    const pastTasks = {{ past_tasks_count }};
+    const presentTasks = {{ present_tasks_count }};
+    const upcomingTasks = {{ upcoming_tasks_count }};
+
+    // Initialize the pie chart
+    const ctx = document.getElementById('taskSummaryChart').getContext('2d');
+    const taskSummaryChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Past Tasks', 'Present Tasks', 'Upcoming Tasks'],
+            datasets: [{
+                label: 'Task Summary',
+                data: [pastTasks, presentTasks, upcomingTasks],
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.2)',  // Red
+                    'rgba(54, 162, 235, 0.2)',  // Blue
+                    'rgba(75, 192, 192, 0.2)'   // Green
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(75, 192, 192, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top'
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

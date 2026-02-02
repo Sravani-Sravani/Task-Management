@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Users</title>
+ {% load static %}
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css'  %}">
+  <link rel="stylesheet" href="{% static 'css/bootstrap-icons.css'  %}">
+  <link rel="stylesheet" href="{% static 'css/homepage.css'  %}">
+  <style>
+    /* General Styling */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      background: #fff; /* Page background is white */
+      color: #333;
+    }
+
+    #header {
+      background: rgba(0, 0, 0, 0.9);
+      padding: 10px 20px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 10;
+    }
+
+    #logo h1 {
+      font-size: 24px;
+      color: #000; /* Black logo text for visibility */
+      margin: 0;
+    }
+
+    #logo span {
+      color: #f82249; /* Accent color for logo */
+    }
+
+    .navbar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+    }
+
+    .navbar ul li {
+      margin: 0 15px;
+    }
+
+    .nav-link {
+      color: #333; /* Black navigation links */
+      text-transform: uppercase;
+      font-size: 16px;
+      text-decoration: none;
+      transition: color 0.3s ease-in-out;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #f82249; /* Accent color for active and hover */
+    }
+
+    .buy-tickets {
+      color: #fff;
+      background-color: #f82249;
+      padding: 8px 16px;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: background-color 0.3s ease-in-out;
+    }
+
+    .buy-tickets:hover {
+      background-color: #d4163a;
+    }
+
+    .table-container {
+      margin: 120px auto 50px;
+      max-width: 90%;
+      background: #000; /* Table background is black */
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      color: #fff; /* White text for table container */
+    }
+
+    .search-container {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 15px;
+    }
+
+    .search-container input {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      width: 300px;
+      color: #333;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #000; /* Table body background matches the container */
+    }
+
+    table thead {
+      background: #f82249; /* Table header background */
+      color: #fff; /* White text for header */
+    }
+
+    table th,
+    table td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #444;
+    }
+
+    table tr:hover {
+      background: rgba(248, 34, 73, 0.2); /* Slight highlight on hover */
+    }
+
+    footer {
+      text-align: center;
+      color: #333; /* Footer text matches page theme */
+      background: #fff; /* Footer background matches page */
+      padding: 10px 0;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <header id="header" class="d-flex align-items-center">
+    <div class="container-fluid container-xxl d-flex align-items-center">
+      <div id="logo" class="me-auto">
+        <h1><a href="{% url 'adminhome' %}">Keep <span>Track</span></a></h1>
+      </div>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      <nav id="navbar" class="navbar order-last order-lg-0">
+        <ul>
+          <li><a class="nav-link scrollto" href="{% url 'adminhome' %}">Home</a></li>
+          <li><a class="nav-link scrollto active" href="{% url 'viewusers' %}">View Users</a></li>
+        </ul>
+      </nav>
+      <a class="buy-tickets scrollto" href="{% url 'indexhome' %}">Logout</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <section class="table-container">
+      <div class="search-container">
+        <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Search for users...">
+      </div>
+      <table id="usersTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>User Name</th>
+            <th>Email</th>
+            <th>Password</th>
+            <th>view</th>
+          </tr>
+        </thead>
+       <!--  <tbody>
+          <tr>
+            <td>1</td>
+            <td>John Doe</td>
+            <td>john.doe@example.com</td>
+            <td>User</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Jane Smith</td>
+            <td>jane.smith@example.com</td>
+            <td>Admin</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Michael Brown</td>
+            <td>michael.brown@example.com</td>
+            <td>User</td>
+          </tr>
+        </tbody> -->
+        <tbody>
+  {% for user in users %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ user.username }}</td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.password }}</td>
+      <td>
+        <a href="{% url 'user_dashboard' user.username %}" class="btn btn-primary btn-sm">View More</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr>
+      <td colspan="4" style="text-align: center;">No users found.</td>
+    </tr>
+  {% endfor %}
+</tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+ 
+
+  <!-- Script for Search Functionality -->
+  <script>
+    function searchTable() {
+      const input = document.getElementById('searchInput');
+      const filter = input.value.toLowerCase();
+      const table = document.getElementById('usersTable');
+      const rows = table.getElementsByTagName('tr');
+      for (let i = 1; i < rows.length; i++) {
+        const cells = rows[i].getElementsByTagName('td');
+        let match = false;
+        for (let j = 0; j < cells.length; j++) {
+          if (cells[j] && cells[j].innerText.toLowerCase().includes(filter)) {
+            match = true;
+            break;
+          }
+        }
+        rows[i].style.display = match ? '' : 'none';
+      }
+    }
+  </script>
+</body>
+</html>
